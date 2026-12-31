@@ -574,11 +574,18 @@ namespace DataTierClient.Builders
                             break;
 
                         case DataManager.DataTypeEnum.Double:
-                        case DataManager.DataTypeEnum.Decimal:
-                        case DataManager.DataTypeEnum.Currency:
                     
                             // set dataType to Double
                             dataType = "Double";
+
+                            // Required
+                            break;
+
+                        case DataManager.DataTypeEnum.Decimal:
+                        case DataManager.DataTypeEnum.Currency:
+
+                            // set dataType to Decimal (calls DataHelper.ParseDecimal)
+                            dataType = "Decimal";
 
                             // Required
                             break;
