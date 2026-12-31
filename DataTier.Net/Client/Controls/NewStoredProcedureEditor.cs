@@ -537,7 +537,7 @@ namespace DataTierClient.Controls
                             if (MethodInfo.MethodType == MethodTypeEnum.Find_By) 
                             {  
                                 // create a find procedure
-                                writer.CreateFindProc(table, false, MethodInfo.ProcedureName, parameter, customReader, orderByField, orderByFieldSet, methodInfo.OrderByDescending, methodInfo.TopRows);
+                                writer.CreateFindProc(table, false, MethodInfo.ProcedureName, parameter, customReader, orderByField, orderByFieldSet, methodInfo.OrderByDescending, methodInfo.TopRows, MethodInfo.UseCustomWhere, MethodInfo.WhereText);
                             }
                             // if Load By is the Method Type
                             else if (MethodInfo.MethodType == MethodTypeEnum.Load_By) 
@@ -554,7 +554,7 @@ namespace DataTierClient.Controls
                                 }
 
                                 // create a find procedure
-                                writer.CreateFindProc(table, true, MethodInfo.ProcedureName, parameter, customReader, orderByField, orderByFieldSet, methodInfo.OrderByDescending, methodInfo.TopRows);
+                                writer.CreateFindProc(table, true, MethodInfo.ProcedureName, parameter, customReader, orderByField, orderByFieldSet, methodInfo.OrderByDescending, methodInfo.TopRows, MethodInfo.UseCustomWhere, MethodInfo.WhereText);
                             }
                             else if (MethodInfo.MethodType == MethodTypeEnum.Update)
                             {   

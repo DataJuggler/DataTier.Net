@@ -561,8 +561,34 @@ namespace DataTier.Net.StoredProcedureGenerator
                     // Write Blank Line
                     WriteLine();
                 
-                    // Add the WhereClause
-                    WriteWhereClause(dataTable.PrimaryKey, ProcedureTypeEnum.Find, useCustomWhere, whereText);
+                    // if this is a fetch all (with a custom where)
+                    if (fetchAll)
+                    {
+                        // Add the WhereClause
+                        WriteWhereClause(dataTable.PrimaryKey, ProcedureTypeEnum.FetchAll, useCustomWhere, whereText);
+                    }
+                    else
+                    {
+                        // Add the WhereClause
+                        WriteWhereClause(dataTable.PrimaryKey, ProcedureTypeEnum.Find, useCustomWhere, whereText);
+                    }
+                }
+
+                // if the custom where clause does not already contain an Order By (prevents writing Order By twice)
+                if (!CustomWhereHasOrderBy(useCustomWhere, whereText))
+                {
+                    // If the orderByField object exists
+                    if (NullHelper.Exists(orderByField))
+                    {
+                        // Write the OrderByField
+                        WriteOrderByField(orderByField, orderByFieldDescending);
+                    }
+                    // If the orderByFieldSet object exists
+                    else if ((NullHelper.Exists(orderByFieldSet)) && (ListHelper.HasOneOrMoreItems(orderByFieldSet.Fields)))
+                    {
+                        // Write the OrderByFieldSet
+                        WriteOrderByFieldSet(orderByFieldSet);
+                    }
                 }
                     
                 // Write End Procedure
@@ -670,17 +696,21 @@ namespace DataTier.Net.StoredProcedureGenerator
                         WriteWhereClause(parameterField, ProcedureTypeEnum.Find, useCustomWhere, whereText);
                     }
 
-                    // If the orderByField object exists
-                    if (NullHelper.Exists(orderByField))
+                    // if the custom where clause does not already contain an Order By (prevents writing Order By twice)
+                    if (!CustomWhereHasOrderBy(useCustomWhere, whereText))
                     {
-                        // Write the OrderByField
-                        WriteOrderByField(orderByField, orderByFieldDescending);
-                    }
-                    // If the orderByFieldSet object exists
-                    else if ((NullHelper.Exists(orderByFieldSet)) && (ListHelper.HasOneOrMoreItems(orderByFieldSet.Fields)))
-                    {
-                        // Write the OrderByFieldSet
-                        WriteOrderByFieldSet(orderByFieldSet);
+                        // If the orderByField object exists
+                        if (NullHelper.Exists(orderByField))
+                        {
+                            // Write the OrderByField
+                            WriteOrderByField(orderByField, orderByFieldDescending);
+                        }
+                        // If the orderByFieldSet object exists
+                        else if ((NullHelper.Exists(orderByFieldSet)) && (ListHelper.HasOneOrMoreItems(orderByFieldSet.Fields)))
+                        {
+                            // Write the OrderByFieldSet
+                            WriteOrderByFieldSet(orderByFieldSet);
+                        }
                     }
                     
                     // Write End Procedure
@@ -771,17 +801,21 @@ namespace DataTier.Net.StoredProcedureGenerator
                         WriteWhereClause(parameters, ProcedureTypeEnum.Find, useCustomWhere, whereText);
                     }
 
-                    // If the orderByField object exists
-                    if (NullHelper.Exists(orderByField))
+                    // if the custom where clause does not already contain an Order By (prevents writing Order By twice)
+                    if (!CustomWhereHasOrderBy(useCustomWhere, whereText))
                     {
-                        // Write the OrderByField
-                        WriteOrderByField(orderByField);
-                    }
-                    // If the orderByFieldSet object exists
-                    else if ((NullHelper.Exists(orderByFieldSet)) && (ListHelper.HasOneOrMoreItems(orderByFieldSet.Fields)))
-                    {
-                        // Write the OrderByFieldSet
-                        WriteOrderByFieldSet(orderByFieldSet);
+                        // If the orderByField object exists
+                        if (NullHelper.Exists(orderByField))
+                        {
+                            // Write the OrderByField (pass in orderByDescending so desc is written)
+                            WriteOrderByField(orderByField, orderByDescending);
+                        }
+                        // If the orderByFieldSet object exists
+                        else if ((NullHelper.Exists(orderByFieldSet)) && (ListHelper.HasOneOrMoreItems(orderByFieldSet.Fields)))
+                        {
+                            // Write the OrderByFieldSet
+                            WriteOrderByFieldSet(orderByFieldSet);
+                        }
                     }
                     
                     // Write End Procedure
@@ -1457,9 +1491,8 @@ namespace DataTier.Net.StoredProcedureGenerator
                 // Write Procedure Header
                 WriteProcedureHeader(procedureName, dataTable.Name, procedureType);
 
-                // Write The sql To Check If The Proc Already Exists
-                // And Drop The Proc If It Does
-                WriteDeleteProcIfExists(procedureName);
+                // Write Blank Line (Create Or Alter replaces the old check if exists and drop)
+                WriteLine();
 
                 // Create Procedure Name
                 WriteCreateProcedure(procedureName);
@@ -1479,9 +1512,8 @@ namespace DataTier.Net.StoredProcedureGenerator
                 // Write Procedure Header
                 WriteProcedureHeader(procedureName, dataTable.Name, procedureType, parameterField);
 
-                // Write The sql To Check If The Proc Already Exists
-                // And Drop The Proc If It Does
-                WriteDeleteProcIfExists(procedureName);
+                // Write Blank Line (Create Or Alter replaces the old check if exists and drop)
+                WriteLine();
 
                 // Create Procedure Name
                 WriteCreateProcedure(procedureName);
@@ -1501,9 +1533,8 @@ namespace DataTier.Net.StoredProcedureGenerator
                 // Write Procedure Header
                 WriteProcedureHeader(procedureName, dataTable.Name, procedureType, null, parameters);
 
-                // Write The sql To Check If The Proc Already Exists
-                // And Drop The Proc If It Does
-                WriteDeleteProcIfExists(procedureName);
+                // Write Blank Line (Create Or Alter replaces the old check if exists and drop)
+                WriteLine();
 
                 // Create Procedure Name
                 WriteCreateProcedure(procedureName);
@@ -1715,13 +1746,14 @@ namespace DataTier.Net.StoredProcedureGenerator
 
             #region WriteCreateProcedure(string procedureName)
             /// <summary>
-            /// This method writes the line to create the procedure
+            /// This method writes the line to create the procedure.
+            /// CREATE OR ALTER (SQL Server 2016+) creates the procedure if missing, or updates it if it exists.
             /// </summary>
             /// <param name="procedureName">The name of the procedure to add.</param>
             private void WriteCreateProcedure(string procedureName)
             {
                 // Create StringBuilder
-                StringBuilder sb = new StringBuilder("Create PROCEDURE ");
+                StringBuilder sb = new StringBuilder("CREATE OR ALTER PROCEDURE ");
 
                 // Append Procedure Name
                 sb.Append(procedureName);
@@ -2363,6 +2395,60 @@ namespace DataTier.Net.StoredProcedureGenerator
             }
             #endregion
 
+            #region CustomWhereHasOrderBy(bool useCustomWhere, string whereText)
+            /// <summary>
+            /// This method returns true if a custom where clause is being used and it contains an Order By.
+            /// This prevents the Order By from being written twice.
+            /// </summary>
+            public static bool CustomWhereHasOrderBy(bool useCustomWhere, string whereText)
+            {
+                // initial value
+                bool hasOrderBy = false;
+
+                // if a custom where is being used and the whereText exists
+                if ((useCustomWhere) && (TextHelper.Exists(whereText)))
+                {
+                    // set the return value
+                    hasOrderBy = whereText.ToLower().Contains("order by");
+                }
+
+                // return value
+                return hasOrderBy;
+            }
+            #endregion
+
+            #region PrepareWhereText(string whereText)
+            /// <summary>
+            /// This method trims the whereText and adds the word Where if it is missing.
+            /// If the text only contains an Order By, it is returned as is.
+            /// </summary>
+            public static string PrepareWhereText(string whereText)
+            {
+                // initial value
+                string preparedText = "";
+
+                // if the whereText exists
+                if (TextHelper.Exists(whereText))
+                {
+                    // trim the text
+                    preparedText = whereText.Trim();
+
+                    // get the lower case version
+                    string lowerText = preparedText.ToLower();
+
+                    // if the text does not start with where or order by
+                    if ((!lowerText.StartsWith("where")) && (!lowerText.StartsWith("order by")))
+                    {
+                        // add the word Where
+                        preparedText = "Where " + preparedText;
+                    }
+                }
+
+                // return value
+                return preparedText;
+            }
+            #endregion
+
             #region WriteWhereClause(DataField fieldName, ProcedureTypeEnum proceduteType, bool useCustomWhere = false, string whereText = "")
             /// <summary>
             /// This method writes the where clause for the primary key
@@ -2386,10 +2472,10 @@ namespace DataTier.Net.StoredProcedureGenerator
                 }
              
                 // if useCustomWhere is true and the whereText exists and where text starts with the word where
-                if ((useCustomWhere) && (TextHelper.Exists(whereText)) && (whereText.ToLower().StartsWith("where")))
+                if ((useCustomWhere) && (TextHelper.Exists(whereText)))
                 {
-                    // write the custom whereText
-                    WriteLine(whereText);
+                    // write the custom whereText (adds the word Where if missing)
+                    WriteLine(PrepareWhereText(whereText));
                 }
                 else
                 {
@@ -2444,10 +2530,10 @@ namespace DataTier.Net.StoredProcedureGenerator
              
 
                     // if useCustomWhere is true and the whereText exists and where text starts with the word where
-                    if ((useCustomWhere) && (TextHelper.Exists(whereText)) && (whereText.ToLower().StartsWith("where")))
+                    if ((useCustomWhere) && (TextHelper.Exists(whereText)))
                     {
-                        // write whereClause
-                        WriteLine(whereText);
+                        // write whereClause (adds the word Where if missing)
+                        WriteLine(PrepareWhereText(whereText));
                     }
                     else
                     { 

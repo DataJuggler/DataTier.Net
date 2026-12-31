@@ -1407,8 +1407,15 @@ namespace DataTierClient.Forms
                                 // set the fieldSet
                                 orderByFieldSet = gateway.FindFieldSet(method.OrderByFieldSetId);
 
-                                // Field Set
-                                orderByFieldSet.Fields = FieldSetHelper.LoadFieldSetFields(method.OrderByFieldSetId);
+                                // If the orderByFieldSet object exists
+                                if (NullHelper.Exists(orderByFieldSet))
+                                {
+                                    // Field Set
+                                    orderByFieldSet.Fields = FieldSetHelper.LoadFieldSetFields(method.OrderByFieldSetId);
+
+                                    // load the FieldSetFields, so the Order By (and desc for each field) is written
+                                    orderByFieldSet.FieldSetFields = gateway.LoadFieldSetFieldViewsForFieldSetId(method.OrderByFieldSetId);
+                                }
                             }
                             else
                             {
