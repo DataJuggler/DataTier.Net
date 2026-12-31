@@ -736,8 +736,8 @@ namespace DataTier.Net.StoredProcedureGenerator
             /// <param name="whereText"></param>
             public void CreateFindProc(DataTable dataTable, bool fetchAll, string procedureName, List<DataField> parameters, CustomReader customReader = null, DTNField orderByField = null, FieldSet orderByFieldSet = null, bool orderByDescending = false, int topRows = 0, bool useCustomWhere = false, string whereText = "")
             {
-                // If all objects exist and the parameters collection has one or more items
-                if ((NullHelper.Exists(dataTable)) && (TextHelper.Exists(procedureName)) && (ListHelper.HasOneOrMoreItems(parameters)))
+                // If both objects exist (parameters are optional, so No Parameters methods are written too)
+                if ((NullHelper.Exists(dataTable)) && (TextHelper.Exists(procedureName)))
                 {
                     // if this is a fetch all
                     if(fetchAll)
@@ -2512,9 +2512,10 @@ namespace DataTier.Net.StoredProcedureGenerator
                 int count = 0;
                 bool lastField = false;
                 string and = " And ";
+                bool hasCustomWhere = ((useCustomWhere) && (TextHelper.Exists(whereText)));
 
-                // If the parameters collection exists and has one or more items
-                if (ListHelper.HasOneOrMoreItems(parameters))
+                // If there is a custom where or the parameters collection has one or more items
+                if ((hasCustomWhere) || (ListHelper.HasOneOrMoreItems(parameters)))
                 {
                     // if this is a FetchAll
                     if (proceduteType == ProcedureTypeEnum.FetchAll)
@@ -2527,10 +2528,9 @@ namespace DataTier.Net.StoredProcedureGenerator
                         // Write Comment 
                         WriteComment(procedureTypeName + " Matching Record");
                     }
-             
 
-                    // if useCustomWhere is true and the whereText exists and where text starts with the word where
-                    if ((useCustomWhere) && (TextHelper.Exists(whereText)))
+                    // if a custom where is being used
+                    if (hasCustomWhere)
                     {
                         // write whereClause (adds the word Where if missing)
                         WriteLine(PrepareWhereText(whereText));

@@ -1486,6 +1486,23 @@ namespace DataTierClient.Forms
                                         textWriter.CreateFindProc(dataTable, true, method.ProcedureName, parameterList, method.CustomReader, orderByField, orderByFieldSet, descending, topRows, useCustomWhere, whereText);
                                     }
                                 }
+                                else if (method.ParameterType == ParameterTypeEnum.No_Parameters)
+                                {
+                                    // there are not any parameters for this method
+                                    parameterList = null;
+
+                                    // If Find By is the Method Type
+                                    if (method.MethodType == MethodTypeEnum.Find_By)
+                                    {
+                                        // create a find procedure
+                                        textWriter.CreateFindProc(dataTable, false, method.ProcedureName, parameterList, method.CustomReader, orderByField, orderByFieldSet, descending, topRows, useCustomWhere, whereText);
+                                    }
+                                    else if (method.MethodType == MethodTypeEnum.Load_By)
+                                    {
+                                        // create a fetch all procedure
+                                        textWriter.CreateFindProc(dataTable, true, method.ProcedureName, parameterList, method.CustomReader, orderByField, orderByFieldSet, descending, topRows, useCustomWhere, whereText);
+                                    }
+                                }
                                 else
                                 {
                                     // erase everything

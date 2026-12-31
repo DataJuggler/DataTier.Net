@@ -158,14 +158,21 @@ namespace DataTierClient.Controls
                             }
                         }
 
-                        // Get the text
-                        temp = this.ProcedureTextBox.Text.Replace("GO", "").Replace("Go", "");
+                        // Get the text, removing only the lines that are just Go (so field names like GoalId are not changed)
+                        temp = RemoveGoLines(this.ProcedureTextBox.Text);
 
                         // If the temp string exists
                         if (TextHelper.Exists(temp))
                         {
-                            // Get the index
-                            index = temp.ToLower().IndexOf("create procedure");
+                            // Get the index (DataTier.Net now writes Create Or Alter Procedure)
+                            index = temp.ToLower().IndexOf("create or alter procedure");
+
+                            // if not found
+                            if (index < 0)
+                            {
+                                // look for the older Create Procedure
+                                index = temp.ToLower().IndexOf("create procedure");
+                            }
 
                             // if the index was found
                             if (index >= 0)
@@ -183,8 +190,12 @@ namespace DataTierClient.Controls
                                 // open
                                 connection.Open();
 
-                                // Excecute the procedureText
-                                SqlHelper.ExecuteNonQuery(connection, System.Data.CommandType.Text, ifExistsText);
+                                // if the ifExistsText exists (older procedures only, Create Or Alter does not need it)
+                                if (TextHelper.Exists(ifExistsText))
+                                {
+                                    // Excecute the ifExistsText
+                                    SqlHelper.ExecuteNonQuery(connection, System.Data.CommandType.Text, ifExistsText);
+                                }
 
                                 // Excecute the procedureText
                                 SqlHelper.ExecuteNonQuery(connection, System.Data.CommandType.Text, procedureText);
@@ -394,6 +405,45 @@ namespace DataTierClient.Controls
             }
             #endregion
             
+            #region RemoveGoLines(string sourceText)
+            /// <summary>
+            /// This method returns the text with any line that is only the word Go removed.
+            /// Go inside other words (such as a field named GoalId) is not changed.
+            /// </summary>
+            public static string RemoveGoLines(string sourceText)
+            {
+                // initial value
+                string text = "";
+
+                // if the sourceText exists
+                if (TextHelper.Exists(sourceText))
+                {
+                    // Create a new instance of a 'StringBuilder' object.
+                    StringBuilder sb = new StringBuilder();
+
+                    // get the lines
+                    string[] lines = sourceText.Replace("\r\n", "\n").Split('\n');
+
+                    // Iterate the lines
+                    foreach (string line in lines)
+                    {
+                        // if this line is not just the word Go
+                        if (line.Trim().ToLower() != "go")
+                        {
+                            // keep this line
+                            sb.AppendLine(line);
+                        }
+                    }
+
+                    // set the return value
+                    text = sb.ToString();
+                }
+
+                // return value
+                return text;
+            }
+            #endregion
+
             #region OnCancel()
             /// <summary>
             /// This method implements the OnCancel method.
@@ -624,13 +674,13 @@ namespace DataTierClient.Controls
                             if (MethodInfo.MethodType == MethodTypeEnum.Find_By) 
                             {
                                 // create a find procedure
-                                writer.CreateFindProc(table, false, MethodInfo.ProcedureName, parameters, MethodInfo.CustomReader, orderByField, orderByFieldSet);
+                                writer.CreateFindProc(table, false, MethodInfo.ProcedureName, parameters, MethodInfo.CustomReader, orderByField, orderByFieldSet, MethodInfo.OrderByDescending, MethodInfo.TopRows, MethodInfo.UseCustomWhere, MethodInfo.WhereText);
                             }
                             // if Load By is the Method Type
                             else if (MethodInfo.MethodType == MethodTypeEnum.Load_By) 
                             {
                                 // create a find procedure
-                                writer.CreateFindProc(table, true, MethodInfo.ProcedureName, parameters, MethodInfo.CustomReader, orderByField, orderByFieldSet);
+                                writer.CreateFindProc(table, true, MethodInfo.ProcedureName, parameters, MethodInfo.CustomReader, orderByField, orderByFieldSet, MethodInfo.OrderByDescending, MethodInfo.TopRows, MethodInfo.UseCustomWhere, MethodInfo.WhereText);
                             }
                              // if Load By is the Method Type
                             else if (MethodInfo.MethodType == MethodTypeEnum.Update) 
