@@ -122,10 +122,10 @@
     <Content Include="Data Juggler.ico" />
     <Content Include="lib\DataJuggler.Win.Controls Read Me.txt" />
     <Content Include="lib\ReadMe.txt" />
-    <Content Include="Tools.ico" />
     <Content Include="ReadMe.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Tools.ico" />
     <None Include="Resources\LinenBackground.jpg" />
     <None Include="Resources\WoodButtonWidth640.png" />
     <None Include="Resources\WoodButtonWidth640Disabled.png" />
