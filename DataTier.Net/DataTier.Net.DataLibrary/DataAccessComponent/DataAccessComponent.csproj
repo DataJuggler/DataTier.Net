@@ -307,8 +307,6 @@
     <Compile Include="Reflection\ReflectionManager.cs" />
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteAdminStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteBuildExcludesStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteControlInfoDetailStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteControlInfoStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteCustomReaderStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteDTNDatabaseStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteDTNFieldStoredProcedure.cs" />
@@ -323,8 +321,6 @@
     <Compile Include="StoredProcedureManager\DeleteProcedures\DeleteReferencesSetStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllAdminsStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllBuildExcludesStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllControlInfoDetailsStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllControlInfosStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllCustomReadersStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllDTNDatabasesStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllDTNFieldsStoredProcedure.cs" />
@@ -342,8 +338,6 @@
     <Compile Include="StoredProcedureManager\FetchProcedures\FetchAllReferencesSetsStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindAdminStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindBuildExcludesStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\FetchProcedures\FindControlInfoDetailStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\FetchProcedures\FindControlInfoStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindCustomReaderStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindDTNDatabaseStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindDTNFieldStoredProcedure.cs" />
@@ -353,14 +347,11 @@
     <Compile Include="StoredProcedureManager\FetchProcedures\FindFieldSetFieldStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindFieldSetStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindMethodStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\FetchProcedures\FindOptionsStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindProjectReferenceStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindProjectStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\FetchProcedures\FindReferencesSetStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\InsertProcedures\InsertAdminStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\InsertProcedures\InsertBuildExcludesStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\InsertProcedures\InsertControlInfoDetailStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\InsertProcedures\InsertControlInfoStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\InsertProcedures\InsertCustomReaderStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\InsertProcedures\InsertDTNDatabaseStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\InsertProcedures\InsertDTNFieldStoredProcedure.cs" />
@@ -384,8 +375,6 @@
     </Compile>
     <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateAdminStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateBuildExcludesStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateControlInfoDetailStoredProcedure.cs" />
-    <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateControlInfoStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateCustomReaderStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateDTNDatabaseStoredProcedure.cs" />
     <Compile Include="StoredProcedureManager\UpdateProcedures\UpdateDTNFieldStoredProcedure.cs" />

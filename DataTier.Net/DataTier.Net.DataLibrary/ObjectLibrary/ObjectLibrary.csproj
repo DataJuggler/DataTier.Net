@@ -192,10 +192,6 @@
     <Compile Include="BusinessObjects\Admin.data.cs" />
     <Compile Include="BusinessObjects\BuildExcludes.business.cs" />
     <Compile Include="BusinessObjects\BuildExcludes.Data.cs" />
-    <Compile Include="BusinessObjects\ControlInfo.business.cs" />
-    <Compile Include="BusinessObjects\ControlInfo.data.cs" />
-    <Compile Include="BusinessObjects\ControlInfoDetail.business.cs" />
-    <Compile Include="BusinessObjects\ControlInfoDetail.data.cs" />
     <Compile Include="BusinessObjects\CustomReader.business.cs" />
     <Compile Include="BusinessObjects\CustomReader.data.cs" />
     <Compile Include="BusinessObjects\DTNDatabase.business.cs" />
